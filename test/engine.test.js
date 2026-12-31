@@ -131,6 +131,12 @@ test('unwraps embedded claims in familiar question openers', () => {
   for (const [question, statement] of [
     ['Did you know that coffee cures cancer?', 'Coffee cures cancer'],
     ['Did you know 40% of teens skip breakfast?', '40% of teens skip breakfast'],
+    ['Did you know coffee boosts memory?', 'Coffee boosts memory'],
+    ['Did you know exercise improves sleep?', 'Exercise improves sleep'],
+    ['Can you believe insulation reduces energy use?', 'Insulation reduces energy use'],
+    ['Did you know this filter makes water clearer?', 'This filter makes water clearer'],
+    ['Did you know these exercises improve balance?', 'These exercises improve balance'],
+    ['Can you believe these filters make water clearer?', 'These filters make water clearer'],
     ['Can you believe the mayor banned all cars?', 'The mayor banned all cars'],
     ['CAN YOU BELIEVE THAT buses were cancelled?', 'Buses were cancelled'],
     ['"Did you know that the bridge is closed?"', 'The bridge is closed']
@@ -145,6 +151,10 @@ test('still skips ordinary questions and does not count an embedded claim twice'
     'Did you know him?',
     'Did you know the mayor of this town?',
     'Did you know where the mayor lives?',
+    'Did you know how coffee boosts memory?',
+    'Can you believe why exercise improves sleep?',
+    'Does insulation reduce energy use?',
+    'Did you know the makes of these cars?',
     'Can you believe this strange story?',
     'Can you believe what they did?',
     'Do you know that the bridge is closed?'

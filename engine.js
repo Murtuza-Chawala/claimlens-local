@@ -260,7 +260,7 @@
   // as "the mayor of this town" is not enough evidence of a claim.
   const QUESTION_OPENER = /^(?:did you know|can you believe)\s+(?:(that)\s+)?/i;
   const QUESTION_WORD = /^(?:who|whom|whose|what|where|when|why|how|whether|if)\b/i;
-  const LIKELY_PREDICATE = /\s(?:is|are|was|were|has|have|had|will|would|can|could|does|do|did|cures?|skips?|causes?|prevents?|kills?|triggers?|[a-z]{3,}ed)\b/i;
+  const LIKELY_PREDICATE = /\s(?:is|are|was|were|has|have|had|will|would|can|could|does|do|did|cures?|skips?|causes?|prevents?|kills?|triggers?|boosts?|improves?|reduces?|makes?(?!\s+of\b)|[a-z]{3,}ed)\b/i;
 
   function claimFromSentence(sentence) {
     const cleaned = cleanClaim(sentence);
