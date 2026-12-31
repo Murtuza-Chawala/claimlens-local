@@ -213,11 +213,27 @@
     return looksOther || lacksEnglish ? 'other-language' : '';
   }
 
+  // A few rhetorical question openers introduce a statement. For an omitted
+  // "that", look for a likely finite verb after a subject; a noun phrase such
+  // as "the mayor of this town" is not enough evidence of a claim.
+  const QUESTION_OPENER = /^(?:did you know|can you believe)\s+(?:(that)\s+)?/i;
+  const QUESTION_WORD = /^(?:who|whom|whose|what|where|when|why|how|whether|if)\b/i;
+  const LIKELY_PREDICATE = /\s(?:is|are|was|were|has|have|had|will|would|can|could|does|do|did|cures?|skips?|causes?|prevents?|kills?|triggers?|[a-z]{3,}ed)\b/i;
+
+  function claimFromSentence(sentence) {
+    const cleaned = cleanClaim(sentence);
+    if (!/\?["”’')\]]*$/.test(sentence)) return cleaned;
+    const opener = cleaned.match(QUESTION_OPENER);
+    if (!opener) return '';
+    const embedded = cleaned.slice(opener[0].length).replace(/\?$/, '').trim();
+    if (QUESTION_WORD.test(embedded) || (!opener[1] && !LIKELY_PREDICATE.test(embedded))) return '';
+    return embedded.replace(/^\p{Ll}/u, letter => letter.toUpperCase());
+  }
+
   function extractClaims(text) {
     const seen = new Set();
     const candidates = splitSentences(text)
-      .filter(sentence => !/\?["”’')\]]*$/.test(sentence))
-      .map(cleanClaim)
+      .map(claimFromSentence)
       .filter(sentence => !NAVIGATION.test(sentence))
       .filter(sentence => {
         if (wordsIn(sentence).length < MIN_WORDS) return false;

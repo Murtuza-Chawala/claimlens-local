@@ -91,6 +91,34 @@ test('skips questions, repeats and very short pieces', () => {
   assert.deepEqual(claims.map(claim => claim.text), ['The Earth is flat']);
 });
 
+test('unwraps embedded claims in familiar question openers', () => {
+  for (const [question, statement] of [
+    ['Did you know that coffee cures cancer?', 'Coffee cures cancer'],
+    ['Did you know 40% of teens skip breakfast?', '40% of teens skip breakfast'],
+    ['Can you believe the mayor banned all cars?', 'The mayor banned all cars'],
+    ['CAN YOU BELIEVE THAT buses were cancelled?', 'Buses were cancelled'],
+    ['"Did you know that the bridge is closed?"', 'The bridge is closed']
+  ]) {
+    assert.deepEqual(extractClaims(question).claims, extractClaims(statement).claims, question);
+  }
+});
+
+test('still skips ordinary questions and does not count an embedded claim twice', () => {
+  for (const question of [
+    'Is coffee bad for you?',
+    'Did you know him?',
+    'Did you know the mayor of this town?',
+    'Did you know where the mayor lives?',
+    'Can you believe this strange story?',
+    'Can you believe what they did?',
+    'Do you know that the bridge is closed?'
+  ]) assert.deepEqual(extractClaims(question).claims, [], question);
+  assert.deepEqual(
+    extractClaims('Did you know that the bridge is closed? The bridge is closed.').claims.map(claim => claim.text),
+    ['The bridge is closed']
+  );
+});
+
 test('keeps the first wording when only case or sentence endings differ', () => {
   const { claims } = extractClaims('The bridge is closed. The bridge is closed! The bridge closed today. THE BRIDGE CLOSED TODAY.');
   assert.deepEqual(claims.map(claim => claim.text), ['The bridge is closed', 'The bridge closed today']);
